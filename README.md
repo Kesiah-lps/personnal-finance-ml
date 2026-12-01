@@ -5,6 +5,7 @@ Projet d'analyse de données sur un dataset synthétique de finance personnelle 
 ## Structure
 
 ```
+├── app.py                             # dashboard Streamlit + simulateur de prêt
 ├── personal_finance_ml.ipynb          # notebook 1 : analyse complète du dataset
 ├── 02_credit_scoring_simulated.ipynb  # notebook 2 : scoring sur un score de crédit simulé
 ├── src/
@@ -56,6 +57,10 @@ Comme le score du dataset est aléatoire, j'ai simulé un score qui dépend de l
 - Les deux modèles sont bien calibrés (Brier ≈ 0,13).
 - Taux d'acceptation proches entre genres et régions (ratio min/max ≥ 0,87, au-dessus du seuil des 4/5).
 
+## Dashboard
+
+`app.py` : indicateurs filtrables par région, statut d'emploi et âge, et un simulateur qui calcule la mensualité, le DTI et le reste à vivre d'un prêt et vérifie s'il passe la grille d'éligibilité.
+
 ## Lancer le projet
 
 ```bash
@@ -63,6 +68,7 @@ pip install -r requirements.txt
 jupyter lab                     # notebooks
 python -m pytest                # tests
 python -m src.make_figures      # régénérer les figures
+streamlit run app.py            # dashboard interactif
 ```
 
 ## Limites
@@ -72,5 +78,4 @@ Les données sont synthétiques et la plupart des variables sont tirées au hasa
 ## Pistes
 
 - Tester sur des données réelles (Lending Club, Home Credit)
-- Dashboard interactif avec Streamlit
 - Adapter les seuils au cas français (taux d'effort 35 %, 25 ans max)
